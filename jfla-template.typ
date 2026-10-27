@@ -36,7 +36,7 @@
     JFLA #(1989 + jfla-numbering) – #jfla-numbering#super[th] Journées
     Francophones des Langages Applicatifs
   ]
-  #let heading-supplement = if lang == "fr" { "section" } else if lang == "en" {
+  #let section-supplement = if lang == "fr" { "section" } else if lang == "en" {
     "Section"
   }
 
@@ -51,20 +51,50 @@
   #show figure.where(kind: image): set block(spacing: 5mm)
   #show figure.where(kind: image): set place(clearance: 5mm)
 
-  #show: it => {
-    if lang == "fr" {
-      show ref: lower
-      it
-    } else if lang == "en" {
-      it
+  #set ref(supplement: it => {
+    if it.func() == figure {
+      "figure"
+    } else {
+      it.supplement
     }
-  }
+  })
+  // #show: it => {
+  //   if lang == "fr" {
+  //     show ref: lower
+  //     it
+  //   } else if lang == "en" {
+  //     it
+  //   }
+  // }
 
   #show figure.where(kind: image): set par.line(numbering: none)
   #show figure.caption: it => [
     *#it.supplement #context { it.counter.display(it.numbering) }.*
     #it.body
   ]
+
+  //// Test other type of stuff
+  // #set heading(numbering: "1.1.1 ")
+  #set heading(numbering: (..nums) => (
+    if nums.len() < 10 {
+      std.numbering("1.1.1", ..nums)
+    } else {
+      std.numbering("1.1.1", nums.at(0), nums.at(1), nums.at(9))
+    }
+  ))
+  #show heading.where(level: 10): it => context {
+    let counter_heading = counter(heading).get()
+    let heading_1 = counter_heading.at(0)
+    let heading_2 = counter_heading.at(1)
+    let theorem_counter = counter_heading.at(9)
+    let body = if it.body == none or it.body == [] {} else [(#it.body).]
+    [
+      #v(1.0em, weak: true)
+      #h(-1em)
+      #it.supplement #heading_1.#heading_2.#theorem_counter.
+      #body
+    ]
+  }
 
   #set table(stroke: none, inset: 2.2pt, column-gutter: 1em)
 
@@ -175,8 +205,7 @@
     ),
   )
 
-  #set heading(numbering: "1.1.1 ")
-  #show heading.where(level: 1): set heading(supplement: heading-supplement)
+  #show heading.where(level: 1): set heading(supplement: section-supplement)
 
   #let block-heading(above: none, below: none, it) = {
     if above.weak != none { v(weak: true, above.weak) }
@@ -184,6 +213,7 @@
       if it.numbering != none {
         counter(heading).display(it.numbering)
         h(1pt)
+        " "
       }
       it.body
     })
@@ -295,3 +325,34 @@
 
   #content
 ]
+
+#let general-def(supplement) = c => {
+  heading(level: 10, supplement: supplement, c)
+}
+
+#let theorem = general-def(context if text.lang == "fr" {
+  "Théorème"
+} else {
+  "Theorem"
+})
+#let definition = general-def(context if text.lang == "fr" {
+  "Definition"
+} else {
+  "Définition"
+})
+#let conjecture = general-def("Conjecture")
+#let remark = general-def(context if text.lang == "fr" {
+  "Remarque"
+} else {
+  "Remark"
+})
+#let proof = general-def(context if text.lang == "fr" {
+  "Démonstration"
+} else {
+  "Proof"
+})
+#let lemma = general-def(context if text.lang == "fr" {
+  "Lemme"
+} else {
+  "Lemma"
+})

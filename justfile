@@ -2,6 +2,8 @@ build: thumbnail
     mkdir -p build
     typst c --root . examples/test_article/main.typ build/test_article.pdf
     typst c --root . examples/jflart_typst/jflart.typ build/jflart.pdf
+    typst c --root . examples/complete_article/paul_adam/main.typ build/paul_adam_article.pdf
+    typst c --root . examples/complete_article/gabriel_sherer/grenouille.typ build/gabriel_sherrer_article.pdf
     cd examples/jflart_latex/ && just build
 
 thumbnail:
