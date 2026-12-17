@@ -180,7 +180,6 @@
   #let topmargin = 12pt
   #let bottommargin = -4pt
   #set page(
-    numbering: "1",
     margin: (x: margin, top: margin + topmargin, bottom: margin + bottommargin),
     header: context [
       #set text(style: (if lang == "fr" { "italic" } else { "normal" }), 9pt)
@@ -201,7 +200,8 @@
       dir: ltr,
       spacing: 1fr,
       jfla-footer,
-      context counter(page).display("1"),
+      if review-mode
+        { context counter(page).display("1") } else { none },
     ),
   )
 
