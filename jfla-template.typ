@@ -33,8 +33,8 @@
   ]
   #let ordinal = if lang == "fr" [es] else [th]
   #let jfla-footer = footer-font[
-    JFLA #(1989 + jfla-numbering) – #jfla-numbering#super[#ordinal] _Journées
-    Francophones des Langages Applicatifs_
+    JFLA #(1989 + jfla-numbering) – #jfla-numbering#super[#ordinal] 
+    Journées Francophones des Langages Applicatifs
   ]
   #let section-supplement = if lang == "fr" { "section" } else if lang == "en" {
     "Section"
