@@ -27,14 +27,14 @@
 ) = [
 
   // Computation of stuff for the template
-  #let jfla-footer = if lang == "fr" [
+  #let footer-font(content) = skew(ax: -9.5deg)[
     #set text(9pt)
-    JFLA #(1989 + jfla-numbering) – #jfla-numbering#super[es] _Journées
+    #content
+  ]
+  #let ordinal = if lang == "fr" [es] else [th]
+  #let jfla-footer = footer-font[
+    JFLA #(1989 + jfla-numbering) – #jfla-numbering#super[#ordinal] _Journées
     Francophones des Langages Applicatifs_
-  ] else if lang == "en" [
-    #set text(9pt)
-    JFLA #(1989 + jfla-numbering) – #jfla-numbering#super[th] Journées
-    Francophones des Langages Applicatifs
   ]
   #let section-supplement = if lang == "fr" { "section" } else if lang == "en" {
     "Section"
